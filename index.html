@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lender-Adjusted EBITDA & Debt Capacity Toolkit</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#c9d1d9;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.c{max-width:760px;padding:3rem 2rem;text-align:center}
+h1{font-size:1.75rem;color:#f0f6fc;margin-bottom:.5rem}
+.sub{color:#8b949e;font-size:.95rem;margin-bottom:2.5rem;line-height:1.6}
+.btn{display:inline-block;background:#238636;color:#fff;text-decoration:none;padding:.9rem 2.2rem;border-radius:6px;font-size:1.1rem;font-weight:600;transition:background .2s;margin-bottom:2.5rem}
+.btn:hover{background:#2ea043}
+.card{text-align:left;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1.5rem 2rem;margin-bottom:1.5rem}
+.card h2{font-size:.85rem;color:#f0f6fc;margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.card ul{list-style:none}
+.card li{padding:.28rem 0;color:#c9d1d9;font-size:.86rem}
+.card li::before{content:"\2713";color:#238636;font-weight:bold;margin-right:.55rem}
+.card p{color:#8b949e;font-size:.86rem;margin-bottom:.4rem;line-height:1.6}
+.card strong{color:#c9d1d9}
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:4px;font-size:.73rem;font-weight:700;margin-right:.3rem}
+.accept{background:#0f3a1a;color:#3fb950;border:1px solid #238636}
+.haircut{background:#3d2a00;color:#d29922;border:1px solid #9e6a03}
+.reject{background:#3d0f0f;color:#f85149;border:1px solid #8b1a1a}
+.viable{background:#0f3a1a;color:#3fb950;border:1px solid #238636}
+.conditional{background:#3d2a00;color:#d29922;border:1px solid #9e6a03}
+.noviable{background:#3d0f0f;color:#f85149;border:1px solid #8b1a1a}
+footer{color:#484f58;font-size:.78rem;margin-top:.5rem}
+footer a{color:#58a6ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>Lender-Adjusted EBITDA &amp; Debt Capacity Toolkit</h1>
+  <p class="sub">Convert buyer-normalized EBITDA into lender-accepted EBITDA using evidence-tiered haircut logic. Model debt capacity across leverage scenarios, check coverage ratios against lender thresholds, flag covenant headroom risk, and generate a financing recommendation. Built for lower-middle-market PE financing diligence. Download and upload to Google Sheets.</p>
+
+  <a href="Lender_EBITDA_Debt_Capacity.xlsx" class="btn">Download .xlsx</a>
+
+  <div class="card">
+    <h2>Upload to Google Sheets</h2>
+    <p><strong>Google Sheets</strong> &rarr; File &rarr; Import &rarr; Upload &rarr; select file &rarr; <strong>"Replace spreadsheet"</strong>. All formulas convert automatically. Then share: Share &rarr; General Access &rarr; Anyone with the link &rarr; Viewer.</p>
+  </div>
+
+  <div class="card">
+    <h2>Lender Add-Back Treatments</h2>
+    <p>
+      <span class="badge accept">ACCEPT</span> Audited, documented, verifiable — lender credits at full buyer amount<br><br>
+      <span class="badge haircut">HAIRCUT</span> Partially documented — lender credits at reduced amount; evidence tier drives discount<br><br>
+      <span class="badge reject">REJECT</span> Speculative, pro-forma, or non-cash — lender gives $0 credit regardless of buyer claim
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>10 Tabs</h2>
+    <ul>
+      <li>Read Me &amp; Validator — 15-point checklist, tab guide, formula inspection instructions</li>
+      <li>Normalized EBITDA Inputs — Buyer starting point: revenue, reported EBITDA, add-back totals by category</li>
+      <li>Add-Back Haircut Matrix — 12 named add-backs with buyer vs. lender amounts, haircut %, evidence tier, and Accept/Haircut/Reject treatment</li>
+      <li>Lender-Accepted EBITDA Bridge — Step-down from buyer EBITDA to Low/Base/High lender EBITDA; rejected items itemized</li>
+      <li>Debt Capacity Scenarios — 3.0x / 3.5x / 4.0x / 4.5x leverage multiples; senior vs. sub/mezz; equity check</li>
+      <li>Interest &amp; Coverage Checks — ICR, DSCR, and FCCR across all scenarios with conditional formatting vs. lender minimums</li>
+      <li>Covenant Headroom Flags — Threshold-based RED/YELLOW/GREEN flags for all 6 key covenants; breach counter</li>
+      <li>Financing Diligence Ask Tracker — 12 structured asks by priority (pre-term sheet / pre-approval / pre-closing)</li>
+      <li>Summary Recommendation — Auto-recommendation: Financing Viable / Conditional / Not Viable; max debt; key conditions</li>
+      <li>Worked Example — Project Cedar (anonymized specialty services LMM); 3 rejected add-backs; 3 named judgment calls in orange</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Key Formulas</h2>
+    <ul>
+      <li>Haircut % = (Buyer Amount &minus; Lender Amount) / Buyer Amount</li>
+      <li>ICR = Lender EBITDA / Interest Expense &nbsp;(min 2.5x)</li>
+      <li>DSCR = Lender EBITDA / (Interest + Principal) &nbsp;(min 1.20x)</li>
+      <li>FCCR = (EBITDA &minus; CapEx &minus; Cash Taxes) / Debt Service &nbsp;(min 1.10x)</li>
+      <li>Debt Capacity = Lender EBITDA &times; Leverage Multiple</li>
+      <li>Covenant Flag = IF(Value &gt; Threshold, "RED", IF(Value &gt; Threshold&times;0.85, "YELLOW", "GREEN"))</li>
+      <li>Recommendation = IF(RED Flags &gt; 0, "Not Viable", IF(Confidence = "Low", "Conditional", scorecard result))</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Financing Recommendation Outputs</h2>
+    <p>
+      <span class="badge viable">FINANCING VIABLE</span> No RED covenant flags; FCCR &gt; 1.25x; QoE confirmed; P1 diligence complete<br><br>
+      <span class="badge conditional">CONDITIONAL</span> Coverage marginal, open diligence items, or low data confidence — conditions must be cleared<br><br>
+      <span class="badge noviable">NOT VIABLE</span> RED covenant breach, coverage below minimums, or unresolvable add-back rejections
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Evidence Tiers</h2>
+    <p><strong>Tier 1</strong> — Audited or third-party verified. Invoices, court records, signed agreements. Lender accepts at full amount.</p>
+    <p style="margin-top:.5rem"><strong>Tier 2</strong> — Management-represented, partially documented. Market comps, unsigned estimates, partial records. Lender applies haircut — typically 25%–50%.</p>
+    <p style="margin-top:.5rem"><strong>Tier 3</strong> — Projected, speculative, or pro-forma. COVID adjustments, unclosed acquisition revenue, unrealized run-rate savings. Lender rejects or applies severe haircut (&gt;70%).</p>
+  </div>
+
+  <footer>Built by <a href="https://github.com/pftperry">pftperry</a>. Open source — fork and reuse across LMM financing workflows.</footer>
+</div>
+</body>
+</html>
